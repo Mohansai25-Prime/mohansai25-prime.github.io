@@ -120,7 +120,7 @@
             <p class="role">Full-stack intern · Jan – Mar 2026</p>
             <h3 id="library-name">Library Management System</h3>
             <ul class="tech" aria-label="Technologies"><li>Java</li><li>Spring Boot</li><li>React</li><li>MySQL</li></ul>
-            <p>I built a library desk where readers can find books and request loans. Librarians can manage the catalogue, approve requests and record returns.</p>
+            <p>During my Java full-stack internship, I developed a lending application for readers and librarians. Readers can search by title, author or category and track their loans. Librarians can add titles, approve requests and record returns. I connected both views to a Spring Boot API that keeps loan records and available copies in sync.</p>
             <div class="project-links">
               <a class="button" href="https://mohansai25-prime.github.io/library-management-system/" target="_blank" rel="noopener noreferrer" aria-label="Live demo of Library Management System">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               <a class="text-link" href="https://github.com/Mohansai25-Prime/library-management-system" target="_blank" rel="noopener noreferrer" aria-label="Library Management System on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
@@ -129,12 +129,12 @@
           <details>
             <summary>How it works <svg aria-hidden="true"><use href="#plus"/></svg></summary>
             <div class="case">
-              <h4>When does a copy leave the shelf?</h4>
-              <p>A request leaves the copy available. The librarian’s approval checks the remaining stock and subtracts one. Recording the return adds it back. A reader can’t request the same book twice while a request or loan is open.</p>
-              <h4>How I built it</h4>
-              <p>I connected a React interface to Spring Boot REST endpoints and used MySQL to store books, users and loan records. I tested the same loan from both sides, including what a reader sees when the final copy goes out.</p>
-              <h4>Try it in the demo</h4>
-              <p>Request The Odyssey as a reader. Switch to Librarian, approve it, then mark it returned. Watch the available count change. The public demo runs on sample data in your tab, with no account required.</p>
+              <h4>Loan approvals and inventory</h4>
+              <p>A pending request leaves the available count unchanged. When a librarian approves it, the API checks that a copy is still available and updates the loan and inventory in one database transaction. A return restores the copy. The system also prevents a reader from opening a second request for the same title while a loan or request is active.</p>
+              <h4>Integration and testing</h4>
+              <p>I used React for the catalogue and loan history, Java and Spring Boot for the REST API, and MySQL for book, user and loan records. Automated browser tests use separate reader and librarian sessions to verify that the catalogue shows zero available copies after the last checkout and one after the return.</p>
+              <h4>Follow a loan in the demo</h4>
+              <p>The public demo uses sample data in your browser tab and requires no account. Request The Odyssey as a reader, switch to Librarian and approve the request. Return the book, then check the reader’s loan history and the available copy count.</p>
             </div>
           </details>
         </article>
@@ -161,7 +161,7 @@
             <p class="role">Team lead · Feb – Dec 2025</p>
             <h3 id="shop-name">ShopWaves</h3>
             <ul class="tech" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web Storage</li></ul>
-            <p>I led a team of four building a 12-product sportswear store. I worked on the storefront and a cart that remembers sizes and quantities after a refresh.</p>
+            <p>I led a four-person team developing a responsive sportswear store with a 12-product catalogue. I integrated the product pages with the cart and wrote the JavaScript that carries each selection through checkout. Shoppers can keep different sizes of the same shirt in their cart, adjust quantities and compare delivery costs before placing a simulated order.</p>
             <div class="project-links">
               <a class="button" href="https://mohansai25-prime.github.io/ShopWaves/" target="_blank" rel="noopener noreferrer" aria-label="Live demo of ShopWaves">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               <a class="text-link" href="https://github.com/Mohansai25-Prime/ShopWaves" target="_blank" rel="noopener noreferrer" aria-label="ShopWaves on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
@@ -170,12 +170,12 @@
           <details>
             <summary>How it works <svg aria-hidden="true"><use href="#plus"/></svg></summary>
             <div class="case">
-              <h4>One shirt, two sizes</h4>
-              <p>A product ID alone can’t distinguish a medium shirt from a large one. I used the ID, size and style together so an identical selection increases the quantity and a different size gets its own row.</p>
-              <h4>Keeping the total consistent</h4>
-              <p>The cart reads saved selections from local storage and prices from the catalogue. Both the cart and checkout use the same calculation for the subtotal, tax and delivery fee.</p>
-              <h4>Try it in the demo</h4>
-              <p>On the red T-shirt page, add two different sizes. Refresh the cart, remove one size, then choose a different delivery option at checkout. The order is simulated and no payment is taken.</p>
+              <h4>Product options and cart persistence</h4>
+              <p>For clothing with multiple options, I combined the product ID, size and style into a single cart key. Adding an identical selection increases its quantity, while a different size creates a separate line item. The cart stores these selections in the browser so shoppers can refresh the page or revisit the store without losing their choices.</p>
+              <h4>Pricing and checkout tests</h4>
+              <p>The cart retrieves prices from the catalogue and shares one calculation with checkout for the subtotal, tax and delivery fee. Automated browser tests cover all 12 products, quantity changes, item removal, both delivery options and the empty cart after checkout.</p>
+              <h4>Compare sizes and delivery options</h4>
+              <p>Add the red T-shirt in two sizes, then refresh the cart. Change the quantity of one size and confirm that the other stays the same. At checkout, switch delivery options to see the total update. The demo simulates the order without collecting a payment.</p>
             </div>
           </details>
         </article>
@@ -216,10 +216,10 @@
     <section class="about wrap" id="about" aria-labelledby="about-title">
       <div data-reveal>
         <h2 id="about-title">About me<span>.</span></h2>
-        <p>I’m a software developer based in India. I studied Computer Science and Engineering with a specialization in Artificial Intelligence at Parul University.</p>
-        <p>Leading the ShopWaves team taught me how much coordination goes into a simple shopping cart. Four of us were working on different pages, and a shopper’s choices had to follow them from the catalogue to checkout.</p>
-        <p>During my Java internship, I connected a React interface to a Spring Boot API. I had to keep loan records consistent with the books on the shelf, even when two people wanted the same title.</p>
-        <p>When I’m working in Unity, I get to test an idea by playing it. Pixel Hop, the little game on the computer above, is a browser experiment inspired by my 2D platformer.</p>
+        <p>I’m a Java full-stack developer based in India. I studied Computer Science and Engineering at Parul University, where I specialized in Artificial Intelligence. My work spans React interfaces, Spring Boot APIs and relational databases.</p>
+        <p>I’m particularly interested in what happens when several people work with the same data. During my internship at Alpha Innovation, I built a library system where a single approval updates the reader’s loan history and the number of copies everyone else can borrow.</p>
+        <p>As the lead of a four-person team on ShopWaves, I coordinated work across the storefront, cart and checkout. I helped the team agree on how to identify each product and its options across pages, then tested the purchase flow on desktop and mobile.</p>
+        <p>I also develop 2D games in Unity with C#. My platformer gave me experience with character movement, animation and collision detection. I applied those concepts in Pixel Hop, a browser game built with JavaScript and the Canvas API.</p>
         <button type="button" class="text-link game-open" hidden><svg aria-hidden="true"><use href="#pad"/></svg> Play Pixel Hop</button>
       </div>
       <div class="background" data-reveal>
@@ -229,12 +229,12 @@
             <p class="dates">Jan – Mar 2026 · Bengaluru</p>
             <h4>Java Full Stack Development Intern</h4>
             <p class="company">Alpha Innovation Pvt Ltd</p>
-            <p>Built REST APIs and responsive web interfaces in an Agile team. Used Git and GitHub to integrate changes, debug issues and test the library’s borrowing workflow.</p>
+            <p>Developed REST endpoints for catalogue and loan management, integrated them with the React client and tested the borrowing process from both user roles. Worked with an Agile team using Git and GitHub to integrate and debug changes.</p>
           </li>
           <li>
             <p class="dates">Jul – Nov 2025 · Personal project</p>
             <h4>2D platformer in Unity</h4>
-            <p>Wrote C# scripts for player movement, used Rigidbody2D to handle physics and connected animations to the character’s movement and collision states.</p>
+            <p>Programmed player movement in C# and used Unity’s Rigidbody2D physics and collision detection to handle interactions with platforms. Linked the character’s animations to movement states through an Animator Controller.</p>
           </li>
           <li>
             <p class="dates">2022 – 2026</p>
