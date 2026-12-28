@@ -2,24 +2,30 @@
 
 [Visit my portfolio](https://mohansai25-prime.github.io/)
 
-My portfolio brings together two web projects, my Java full-stack internship and my work with Unity and C#.
+I build full-stack web apps and 2D games. This portfolio includes a walkthrough of each web project, a summary of my Java internship and an original browser game.
 
-| Project | Explore the demo | Source |
+## Featured projects
+
+| Project | Interactive demo | Source |
 | --- | --- | --- |
-| Library Management System | [Request a book and approve it as a librarian](https://mohansai25-prime.github.io/library-management-system/) | [Java, Spring Boot, React and MySQL](https://github.com/Mohansai25-Prime/library-management-system) |
-| ShopWaves | [Browse sportswear and try the cart](https://mohansai25-prime.github.io/ShopWaves/) | [HTML, CSS and JavaScript](https://github.com/Mohansai25-Prime/ShopWaves) |
+| Library Management System | [Request a book and approve the loan](https://mohansai25-prime.github.io/library-management-system/) | [Java, Spring Boot, React and MySQL](https://github.com/Mohansai25-Prime/library-management-system) |
+| ShopWaves | [Try the shopping cart and checkout](https://mohansai25-prime.github.io/ShopWaves/) | [HTML, CSS and JavaScript](https://github.com/Mohansai25-Prime/ShopWaves) |
 
 The library demo uses sample data in the browser. ShopWaves simulates checkout without processing payments.
 
+## Play Pixel Hop
+
+Select the retro monitor or the **Play Pixel Hop** button under About. Start the game, then use Space, the up arrow or a tap to jump over the spikes. Each obstacle earns a point. Use the pause button to take a break or press Escape to close the game.
+
 ## Run locally
 
-Run `python3 -m http.server 8000` in the repository root, then open [localhost:8000](http://localhost:8000). The website uses plain HTML, CSS and JavaScript. There is no build step.
+Run `python3 -m http.server 8000` in the repository root and open [localhost:8000](http://localhost:8000). No build step or package installation is needed.
 
-## How it works
+## Implementation
 
-- `index.html` contains the content, project links and social preview metadata.
-- `design.css` defines responsive layouts, light and dark themes, and reduced-motion behavior.
-- `portfolio.js` saves the theme preference and handles copying the email address.
-- `knot.js` renders the interactive trefoil with WebGL 2. A static image provides the same design on touch devices and when reduced motion is enabled or WebGL is unavailable.
+- `index.html` contains the project descriptions, galleries, experience and contact links.
+- `design.css` handles layout, the light and dark palettes, entry animations and reduced-motion preferences.
+- `portfolio.js` manages navigation, the circular theme transition, gallery controls and copying the email address.
+- `arcade.js` draws the monitor and game with Canvas 2D. It uses a timed update loop for jumping, obstacle collisions and scoring. The computer model is pre-rendered in `studio.webp` so the homepage works without WebGL.
 
-GitHub Pages serves the root directory of the `main` branch. Manrope and Inter are self-hosted under the [SIL Open Font License](fonts.txt).
+GitHub Pages serves the root directory of the `main` branch. This site saves the theme and best score locally in the browser. Manrope and Inter are self-hosted under the [SIL Open Font License](fonts.txt).

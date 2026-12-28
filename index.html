@@ -4,27 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohan Sai Koppisetti — Software Developer</title>
-  <meta name="description" content="Explore Mohan Sai Koppisetti’s software projects, including a Spring Boot library system and a JavaScript storefront. Try the live demos and explore the source on GitHub.">
-  <meta name="theme-color" content="#fafaf9">
+  <meta name="description" content="Explore Mohan Sai Koppisetti’s software projects, including a Spring Boot library system and a JavaScript storefront. Explore the demos, read how they work or play a pixel game.">
+  <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://mohansai25-prime.github.io/">
   <meta property="og:title" content="Mohan Sai Koppisetti — Software Developer">
   <meta property="og:description" content="Java, React and JavaScript projects with live demos and source code.">
   <meta property="og:url" content="https://mohansai25-prime.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://mohansai25-prime.github.io/preview.png">
+  <meta property="og:image" content="https://mohansai25-prime.github.io/preview.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image:alt" content="Mohan Sai Koppisetti · Software developer">
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    try { if (localStorage.getItem("msk-portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
+    try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
-  <link rel="stylesheet" href="design.css">
-  <script defer src="portfolio.js"></script>
-  <script defer src="knot.js"></script>
+  <link rel="stylesheet" href="design.css?v=2">
+  <script defer src="portfolio.js?v=2"></script>
+  <script defer src="arcade.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -38,12 +38,21 @@
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M15 3 9 21"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.6 16 4.6 16 0v-13M4 12c0 4.6 16 4.6 16 0"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8c4 0 5 4 6 11 0 4-3 4-5 2l-2-2H9l-2 2c-2 2-5 2-5-2C3 9 4 5 8 5Z M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 7.5v9m12-8c0 8-12 2-12 8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0C23 15 25 17 40 20 25 23 23 25 20 40 17 25 15 23 0 20 15 17 17 15 20 0Z"/></symbol>
   </svg>
   <header class="site-head">
     <div class="wrap nav-inner">
-      <a class="wordmark" aria-label="Mohan Sai Koppisetti — home" href="#top">MSK<span>.</span></a>
+      <a class="availability" href="#contact"><i></i>Available for work</a>
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -52,13 +61,14 @@
         <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
       </button>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="name">
       <div class="bio">
-        <p class="eyebrow">Software developer</p>
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#code"/></svg> Software developer</p>
         <h1 id="name">Mohan Sai<br>Koppisetti<span>.</span></h1>
-        <p class="intro">I build web applications with Java, Spring Boot and React. I also make 2D games with Unity and C#.</p>
+        <p class="intro">I build full-stack web apps with Java, Spring Boot and React. I also make games with Unity and C#.</p>
         <div class="hero-links">
           <a href="#projects" class="button primary">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
           <div class="profiles">
@@ -68,79 +78,176 @@
           </div>
         </div>
       </div>
-      <div class="art" aria-hidden="true">
-        <div class="shape">
-          <img src="knot.webp" width="1320" height="1320" loading="eager" fetchpriority="high" alt="">
-          <canvas id="knot"></canvas>
+      <div class="art">
+        <div class="desk">
+          <img class="studio" src="studio.webp" width="1458" height="1231" fetchpriority="high" alt="A retro desktop computer beside a stack of books, a coffee mug and a plant">
+          <svg class="steam" aria-hidden="true" viewBox="0 0 44 64">
+            <path d="M11 60 C30 40 -5 39 16 17"/><path d="M29 54 C44 37 11 20 31 1"/>
+          </svg>
+          <div class="tube" aria-hidden="true"><span>&lt;/&gt;</span></div>
+          <button type="button" class="tube" id="play" aria-label="Play Pixel Hop, a mini platform game" aria-haspopup="dialog" hidden><canvas width="240" height="160" id="display"></canvas></button>
+          <div class="shine" aria-hidden="true"><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg></div>
         </div>
       </div>
     </section>
 
     <section id="projects" class="projects wrap" aria-labelledby="project-title">
       <div class="section-heading">
-        <h2 id="project-title">Selected projects</h2>
+        <h2 id="project-title">Selected projects<span>.</span></h2>
         <a class="text-link more" aria-label="All repositories on GitHub" href="https://github.com/Mohansai25-Prime?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="work-grid">
-        <article>
-          <a class="preview library" href="https://mohansai25-prime.github.io/library-management-system/" target="_blank" rel="noopener noreferrer" aria-label="Open Library Management System live demo">
-            <div class="window"><div class="window-bar"><i></i><i></i><i></i></div>
-              <img src="library.png" alt="Library desk showing the sample catalogue in Reader mode" width="1260" height="780">
+        <article class="project library" aria-labelledby="library-name" data-reveal>
+          <div class="preview" role="group" aria-label="Library Management System screenshots">
+            <a class="gallery" href="https://mohansai25-prime.github.io/library-management-system/" target="_blank" rel="noopener noreferrer" aria-label="Open Library Management System live demo">
+              <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i></div>
+                <div class="slides">
+                  <img width="1260" height="780" src="library.png" data-title="Reader view" alt="Catalogue in reader mode">
+                  <img width="1260" height="780" src="loans.png" data-title="Librarian view" alt="Requests and active loans in librarian mode" hidden>
+                </div>
+              </div>
+            </a>
+            <div class="gallery-foot" hidden>
+              <span aria-live="polite">01 / 02 &nbsp; Reader view</span>
+              <div>
+                <button type="button" aria-label="Previous Library Management System screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+                <button type="button" aria-label="Next Library Management System screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+              </div>
             </div>
-          </a>
+          </div>
           <div class="project-info">
-            <h3>Library Management System</h3>
+            <p class="role">Full-stack intern · Jan – Mar 2026</p>
+            <h3 id="library-name">Library Management System</h3>
             <ul class="tech" aria-label="Technologies"><li>Java</li><li>Spring Boot</li><li>React</li><li>MySQL</li></ul>
-            <p>I built a Spring Boot API that keeps book counts in sync with loans. Try the demo with sample data. Request a book as a reader, then switch to the librarian view to approve it.</p>
+            <p>I built a library desk where readers can find books and request loans. Librarians can manage the catalogue, approve requests and record returns.</p>
             <div class="project-links">
               <a class="button" href="https://mohansai25-prime.github.io/library-management-system/" target="_blank" rel="noopener noreferrer" aria-label="Live demo of Library Management System">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               <a class="text-link" href="https://github.com/Mohansai25-Prime/library-management-system" target="_blank" rel="noopener noreferrer" aria-label="Library Management System on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
             </div>
           </div>
-        </article>
-        <article>
-          <a class="preview shop" href="https://mohansai25-prime.github.io/ShopWaves/" target="_blank" rel="noopener noreferrer" aria-label="Open ShopWaves live demo">
-            <div class="window"><div class="window-bar"><i></i><i></i><i></i></div>
-              <img src="shopwaves.png" alt="ShopWaves sportswear storefront showing the home page" width="1260" height="662">
+          <details>
+            <summary>How it works <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="case">
+              <h4>When does a copy leave the shelf?</h4>
+              <p>A request leaves the copy available. The librarian’s approval checks the remaining stock and subtracts one. Recording the return adds it back. A reader can’t request the same book twice while a request or loan is open.</p>
+              <h4>How I built it</h4>
+              <p>I connected a React interface to Spring Boot REST endpoints and used MySQL to store books, users and loan records. I tested the same loan from both sides, including what a reader sees when the final copy goes out.</p>
+              <h4>Try it in the demo</h4>
+              <p>Request The Odyssey as a reader. Switch to Librarian, approve it, then mark it returned. Watch the available count change. The public demo runs on sample data in your tab, with no account required.</p>
             </div>
-          </a>
+          </details>
+        </article>
+        <article class="project shop" aria-labelledby="shop-name" data-reveal>
+          <div class="preview" role="group" aria-label="ShopWaves screenshots">
+            <a class="gallery" href="https://mohansai25-prime.github.io/ShopWaves/" target="_blank" rel="noopener noreferrer" aria-label="Open ShopWaves live demo">
+              <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i></div>
+                <div class="slides">
+                  <img width="1260" height="662" src="shopwaves.png" data-title="Storefront" alt="Sportswear storefront">
+                  <img width="1260" height="740" src="cart.png" data-title="Shopping cart" alt="Shopping cart with the same shirt in sizes M and L" hidden>
+                </div>
+              </div>
+            </a>
+            <div class="gallery-foot" hidden>
+              <span aria-live="polite">01 / 02 &nbsp; Storefront</span>
+              <div>
+                <button type="button" aria-label="Previous ShopWaves screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+                <button type="button" aria-label="Next ShopWaves screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+              </div>
+            </div>
+          </div>
           <div class="project-info">
-            <h3>ShopWaves</h3>
+            <p class="role">Team lead · Feb – Dec 2025</p>
+            <h3 id="shop-name">ShopWaves</h3>
             <ul class="tech" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web Storage</li></ul>
-            <p>I led a team of four building a sportswear storefront. The cart remembers sizes and quantities after a refresh and recalculates the total when you change delivery options at checkout.</p>
+            <p>I led a team of four building a 12-product sportswear store. I worked on the storefront and a cart that remembers sizes and quantities after a refresh.</p>
             <div class="project-links">
               <a class="button" href="https://mohansai25-prime.github.io/ShopWaves/" target="_blank" rel="noopener noreferrer" aria-label="Live demo of ShopWaves">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               <a class="text-link" href="https://github.com/Mohansai25-Prime/ShopWaves" target="_blank" rel="noopener noreferrer" aria-label="ShopWaves on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
             </div>
           </div>
+          <details>
+            <summary>How it works <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="case">
+              <h4>One shirt, two sizes</h4>
+              <p>A product ID alone can’t distinguish a medium shirt from a large one. I used the ID, size and style together so an identical selection increases the quantity and a different size gets its own row.</p>
+              <h4>Keeping the total consistent</h4>
+              <p>The cart reads saved selections from local storage and prices from the catalogue. Both the cart and checkout use the same calculation for the subtotal, tax and delivery fee.</p>
+              <h4>Try it in the demo</h4>
+              <p>On the red T-shirt page, add two different sizes. Refresh the cart, remove one size, then choose a different delivery option at checkout. The order is simulated and no payment is taken.</p>
+            </div>
+          </details>
         </article>
+      </div>
+    </section>
+    <section class="skills wrap" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <h2 id="skills-title">Technical skills<span>.</span></h2>
+      </div>
+      <div class="toolkit">
+        <div class="discipline" data-reveal>
+          <svg aria-hidden="true"><use href="#code"/></svg>
+          <div><h3>Frontend</h3><p>I build responsive layouts and connect interface actions to application data.</p>
+            <ul class="tech"><li>React</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul>
+          </div>
+        </div>
+        <div class="discipline" data-reveal>
+          <svg aria-hidden="true"><use href="#database"/></svg>
+          <div><h3>Backend & data</h3><p>I model relationships between records and expose them through REST APIs.</p>
+            <ul class="tech"><li>Java</li><li>Spring Boot</li><li>MySQL</li><li>MongoDB</li></ul>
+          </div>
+        </div>
+        <div class="discipline" data-reveal>
+          <svg aria-hidden="true"><use href="#pad"/></svg>
+          <div><h3>Game development</h3><p>I use physics, collision detection and animation states to control a 2D character.</p>
+            <ul class="tech"><li>C#</li><li>Unity</li><li>Rigidbody2D</li></ul>
+          </div>
+        </div>
+        <div class="discipline" data-reveal>
+          <svg aria-hidden="true"><use href="#branch"/></svg>
+          <div><h3>Development workflow</h3><p>I track changes in Git, integrate teammates’ work and test API requests.</p>
+            <ul class="tech"><li>Git</li><li>GitHub</li><li>Postman</li><li>VS Code</li></ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="about wrap" id="about" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title">About me</h2>
-        <p>What happens when two readers request the last copy of a book? Should a cart combine two shirts if they’re the same style but different sizes?</p>
-        <p>I like turning questions like these into code and tests. I bring the same curiosity to game development. In my 2D Unity platformer, I used C# to coordinate player movement, animations and collisions.</p>
+      <div data-reveal>
+        <h2 id="about-title">About me<span>.</span></h2>
+        <p>I’m a software developer based in India. I studied Computer Science and Engineering with a specialization in Artificial Intelligence at Parul University.</p>
+        <p>Leading the ShopWaves team taught me how much coordination goes into a simple shopping cart. Four of us were working on different pages, and a shopper’s choices had to follow them from the catalogue to checkout.</p>
+        <p>During my Java internship, I connected a React interface to a Spring Boot API. I had to keep loan records consistent with the books on the shelf, even when two people wanted the same title.</p>
+        <p>When I’m working in Unity, I get to test an idea by playing it. Pixel Hop, the little game on the computer above, is a browser experiment inspired by my 2D platformer.</p>
+        <button type="button" class="text-link game-open" hidden><svg aria-hidden="true"><use href="#pad"/></svg> Play Pixel Hop</button>
       </div>
-      <div class="background">
-        <section>
-          <h3 class="eyebrow">Experience</h3>
-          <h4>Java Full Stack Development Intern</h4>
-          <p>Alpha Innovation Pvt Ltd, Bengaluru</p>
-          <p class="dates">Jan – Mar 2026</p>
-          <p>Built REST APIs with Spring Boot, connected them to responsive interfaces and tested the library’s loan workflow.</p>
-        </section>
-        <section>
-          <h3 class="eyebrow">Education</h3>
-          <h4>B.Tech in Computer Science and Engineering</h4>
-          <p>Parul University of Engineering and Technology</p>
-          <p class="dates">Artificial Intelligence · 2022 – 2026</p>
-        </section>
+      <div class="background" data-reveal>
+        <h3>Experience &amp; education</h3>
+        <ol>
+          <li>
+            <p class="dates">Jan – Mar 2026 · Bengaluru</p>
+            <h4>Java Full Stack Development Intern</h4>
+            <p class="company">Alpha Innovation Pvt Ltd</p>
+            <p>Built REST APIs and responsive web interfaces in an Agile team. Used Git and GitHub to integrate changes, debug issues and test the library’s borrowing workflow.</p>
+          </li>
+          <li>
+            <p class="dates">Jul – Nov 2025 · Personal project</p>
+            <h4>2D platformer in Unity</h4>
+            <p>Wrote C# scripts for player movement, used Rigidbody2D to handle physics and connected animations to the character’s movement and collision states.</p>
+          </li>
+          <li>
+            <p class="dates">2022 – 2026</p>
+            <h4>B.Tech in Computer Science and Engineering</h4>
+            <p>Parul University of Engineering and Technology</p>
+            <p>Specialization in Artificial Intelligence</p>
+          </li>
+        </ol>
+        <div class="courses"><h4>Additional coursework</h4><p>Internet of Things · NPTEL</p><p>Unity Game Development · Online course</p></div>
       </div>
     </section>
 
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+    <section class="contact wrap" id="contact" data-reveal aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Get in touch<span>.</span></h2>
         <p>I’m looking for an entry-level software developer role.</p>
@@ -160,5 +267,17 @@
       <a class="text-link top-link" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
+  <dialog id="arcade" aria-labelledby="arcade-title" aria-describedby="instructions">
+    <div class="arcade-head">
+      <h2 id="arcade-title">Pixel Hop<span>.</span></h2>
+      <button class="close-game" type="button" aria-label="Close game"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+    <p id="instructions">Jump over the spikes. Tap the game or press Space or ↑ to jump. Each cleared obstacle earns a point.</p>
+    <div class="arena">
+      <canvas id="track" width="320" height="160" aria-label="Pixel Hop obstacle course"></canvas>
+      <button type="button" id="game-action" autofocus>Start game</button>
+    </div>
+    <div class="arcade-controls"><span id="game-status" role="status">Ready to play</span><button type="button" class="pause-game" disabled>Pause</button></div>
+  </dialog>
 </body>
 </html>

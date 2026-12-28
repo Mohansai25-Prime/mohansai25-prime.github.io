@@ -1,17 +1,95 @@
 const toggle = document.getElementById('theme');
 const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
   toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#101218' : '#fafaf9';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#191918' : '#faf8f3';
 }
-toggle.addEventListener('click', () => {
+function flipTheme() {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   syncTheme();
-  try { localStorage.setItem('msk-portfolio-theme',root.dataset.theme); } catch {}
+  try { localStorage.setItem('portfolio-theme',root.dataset.theme); } catch {}
+}
+toggle.addEventListener('click', () => {
+  if (reduced.matches || !document.startViewTransition) return flipTheme();
+  const {x,y,width,height} = toggle.getBoundingClientRect();
+  const cx = x+width/2, cy = y+height/2;
+  const radius = Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy));
+  const swap = document.startViewTransition(flipTheme);
+  swap.ready.then(()=>{
+    root.animate({clipPath:[0,radius].map(r=>'circle('+r+'px at '+cx+'px '+cy+'px)')},
+      {duration:570,easing:'cubic-bezier(.42,0,.16,1)',pseudoElement:'::view-transition-new(root)'});
+  }).catch(()=>{ /* Rapid clicks can skip a transition. The new theme still applies. */ });
 });
 syncTheme();
-toggle.hidden = false;
+toggle.hidden=false;
+
+const navLinks = [...document.querySelectorAll('nav a')];
+const sections = navLinks.map(a=>document.querySelector(a.hash));
+let queued=false;
+function position() {
+  const length = root.scrollHeight - innerHeight;
+  const current = scrollY>=length-2 ? sections.length-1 :
+    sections.findLastIndex(section=>section.getBoundingClientRect().top<=innerHeight*.32);
+  navLinks.forEach((link,i)=>{
+    if(i===current) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+  document.querySelector('.progress').style.setProperty('--read',length>0?Math.min(1,Math.max(0,scrollY/length)):0);
+  queued=false;
+}
+function schedule(){
+  if(!queued){queued=true;requestAnimationFrame(position)}
+}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',schedule);
+if('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+schedule();
+
+function entrance(node,delay=0) {
+  if(reduced.matches || !node.animate) return;
+  node.animate([{opacity:0,transform:'translateY(23px)'},{opacity:1,transform:'translateY(0)'}],
+    {duration:630,delay,easing:'cubic-bezier(.22,.7,.22,1)',fill:'backwards'});
+}
+if ('IntersectionObserver' in window) {
+  const watcher = new IntersectionObserver(items=>{
+    let delay=0;
+    for(const entry of items) {
+      if(!entry.isIntersecting) continue;
+      watcher.unobserve(entry.target);
+      if(entry.boundingClientRect.top>0 && !entry.target.matches(':focus-within')) {
+        entrance(entry.target,delay);delay+=75;
+      }
+    }
+  },{threshold:.04});
+  document.querySelectorAll('[data-reveal]').forEach(el=>watcher.observe(el));
+}
+document.querySelectorAll('details').forEach(details=>details.addEventListener('toggle',()=>{
+  if(details.open) entrance(details.querySelector('.case'));
+  schedule();
+}));
+
+document.querySelectorAll('.preview').forEach(gallery=>{
+  const frames=[...gallery.querySelectorAll('.slides img')];
+  const bar=gallery.querySelector('.gallery-foot');
+  let current=0;
+  bar.hidden=false;
+  bar.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>{
+    const direction=i===0?-1:1;
+    const next=(current+direction+frames.length)%frames.length;
+    const picture=frames[next];
+    frames.forEach(f=>f.getAnimations?.().forEach(animation=>animation.cancel()));
+    frames[current].hidden=true;
+    picture.hidden=false;
+    bar.querySelector('span').textContent='0'+(next+1)+' / 02   '+picture.dataset.title;
+    if(!reduced.matches && picture.animate) {
+      picture.animate([{clipPath:direction<0?'inset(0 100% 0 0)':'inset(0 0 0 100%)', transform:'scale(1.08)'},
+        {clipPath:'inset(0)',transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+    }
+    current=next;
+  }));
+});
 
 const copy = document.getElementById('copy-email');
 const statusText = document.getElementById('confirmation');
