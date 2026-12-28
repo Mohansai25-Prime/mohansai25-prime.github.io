@@ -347,7 +347,7 @@ dialog::backdrop{background:#110f16a1;backdrop-filter:blur(6px)}
   .preview{border-radius:13px}
   .about>div>p{font-size:.96rem}
   .primary{font-size:.91rem;padding-inline:16px;gap:10px}
-  .desk{width:109%;left:54%}
+  .desk{width:109%;left:53%}
   .desk::before{inset:0}
 }
 @media(max-width:700px){
@@ -418,4 +418,36 @@ dialog::backdrop{background:#110f16a1;backdrop-filter:blur(6px)}
   .desk:hover .steam{transform:translateY(-4px);transition:transform .48s}
   .desk:hover .shine svg{transform:scale(1.15) rotate(25deg);transition-duration:.55s}
   dialog[open]{animation:popup .33s cubic-bezier(.22,.74,.32,1)}
+}
+
+/* Primary actions stay together. Move the social links below on narrower screens. */
+.hero-links{flex-wrap:wrap;gap:12px}
+.hero-links .button{white-space:nowrap}
+.resume{min-height:54px;padding:12px 17px;gap:11px;font-size:.965rem;border-color:var(--dot)}
+.resume svg{width:19px;height:19px;color:var(--accent)}
+.resume:hover{color:var(--accent);background:var(--tag);transform:translateY(-2px)}
+.resume:hover svg{transform:translateY(2px)}
+.profiles{gap:0}
+.profiles::before{margin:0 5px 0 4px}
+@media(max-width:1340px){
+  .profiles{flex-basis:100%;margin-left:-10px}
+  .profiles::before{display:none}
+  .hero-links{row-gap:13px}
+}
+@media(max-width:980px){
+  .hero-links .button{font-size:.9rem;gap:10px;padding-inline:15px;min-height:50px}
+}
+@media(max-width:850px){
+  .hero-links{gap:10px}
+  .hero-links .button{font-size:.875rem;gap:8px;padding-inline:12px;min-height:49px}
+  .hero-links .button svg{width:17px;height:17px}
+}
+@media(max-width:390px),(min-width:701px) and (max-width:740px){
+  .hero-links{gap:9px}
+  .hero-links .button{font-size:.835rem;gap:7px;padding-inline:10px}
+}
+@media(max-width:350px){
+  .hero-links{column-gap:7px}
+  .hero-links .button{font-size:.805rem;padding-inline:9px;gap:6px}
+  .hero-links .primary svg{display:none}
 }
