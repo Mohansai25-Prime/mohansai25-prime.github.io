@@ -55,10 +55,10 @@ GitHub Pages serves the site from the root of `main`. The browser saves the them
 
 ## Check the portfolio
 
-Keep the local server running. For these optional checks, open a second terminal in the repository root with Node.js and npm installed.
+Keep the local server running. For these optional checks, open a second terminal in the repository root with Node.js 24 LTS and npm installed.
 
 ```bash
-npm install --no-save --package-lock=false playwright@1.56.1
+npm install --no-save --package-lock=false playwright@1.66.1
 npx playwright install chromium
 node portfolio-checks.cjs
 ```
