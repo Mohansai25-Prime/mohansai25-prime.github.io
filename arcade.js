@@ -135,8 +135,8 @@
       obstacle.x-=distance;
       const overlap=Math.min(71-obstacle.x,obstacle.x+24-49);
       if(overlap>0 && altitude+1<Math.min(23,overlap*2)) {
-        draw();
         if(score>best){best=score;try{localStorage.setItem('pixel-hop-best',String(best))}catch{}}
+        draw();
         change('end');return;
       }
       if(!obstacle.scored && obstacle.x+24<49){obstacle.scored=true;score++;}

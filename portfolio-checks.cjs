@@ -1,0 +1,99 @@
+// Run against a local server. External links are checked for the intended targets
+// without depending on GitHub or LinkedIn allowing automated requests.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const url = process.argv[2] || 'http://127.0.0.1:8000/';
+const resume = 'Mohan-Sai-Koppisetti-Resume.pdf';
+
+async function check() {
+  const browser = await chromium.launch(process.env.CHROME_BIN
+    ? { executablePath: process.env.CHROME_BIN } : {});
+  try {
+    const page = await browser.newPage({
+      isMobile: true, hasTouch: true, reducedMotion: 'reduce', acceptDownloads: true,
+      viewport: {width: 390, height: 844}
+    });
+    page.setDefaultTimeout(6000);
+    const errors = [];
+    page.on('pageerror', err => errors.push(err.message));
+    page.on('response', res => { if (res.status() >= 400) errors.push(res.url()); });
+    page.on('requestfailed', req => errors.push(req.url()));
+    await page.goto(url);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.images].map(image => image.decode()));
+    });
+
+    const broken = await page.evaluate(() => [...document.links]
+      .filter(a => a.getAttribute('href').startsWith('#') && !document.getElementById(a.hash.slice(1)))
+      .map(a => a.hash));
+    assert.deepEqual(broken, []);
+    const profile = 'https://github.com/Mohansai25-Prime';
+    const href = selector => page.locator(selector).getAttribute('href');
+    assert.equal(await href('.more'), profile + '?tab=repositories');
+    for (const area of ['.profiles', 'footer']) {
+      assert.equal(await href(area + ' a[href*="github.com"]'), profile);
+      assert.equal(await href(area + ' a[href*="linkedin.com"]'), 'https://www.linkedin.com/in/mohan-sai-koppisetti/');
+    }
+    const email = 'mailto:' + (await page.innerText('.email-actions a')).trim();
+    assert.equal(await href('.profiles a[href^="mailto:"]'), email);
+    assert.equal(await href('.email-actions a'), email);
+
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.resume').tap()]);
+    assert.equal(download.suggestedFilename(), resume);
+    assert.deepEqual(fs.readFileSync(await download.path()), fs.readFileSync(path.join(__dirname, resume)));
+
+    for (const [selector, repo] of [['.library', 'library-management-system'], ['.shop', 'ShopWaves']]) {
+      const demo = 'https://mohansai25-prime.github.io/' + repo + '/';
+      assert.equal(await href(selector + ' .gallery'), demo);
+      assert.equal(await href(selector + ' .project-links .button'), demo);
+      assert.equal(await href(selector + ' .project-links .text-link'), profile + '/' + repo);
+      const card = page.locator(selector);
+      const frames = card.locator('.slides img');
+      await card.locator('.gallery-foot button').last().tap();
+      assert.ok(await frames.nth(1).isVisible());
+      await card.locator('.gallery-foot button').first().tap();
+      assert.ok(await frames.first().isVisible());
+      await card.locator('summary').tap();
+      assert.ok(await card.locator('.case').isVisible());
+    }
+
+    for (const size of [16, 24, 32]) {
+      await page.evaluate(n => { document.documentElement.style.fontSize = n + 'px'; }, size);
+      for (const width of [320, 360, 390, 420, 555, 700, 701, 768, 820, 1024, 1050, 1051, 1341, 1440, 1920]) {
+        await page.setViewportSize({width, height: 820});
+        const excess = await page.evaluate(() =>
+          document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        assert.ok(excess <= 1, 'Horizontal overflow at ' + width + 'px with ' + size + 'px text');
+      }
+    }
+    await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+    for (const [width, height] of [[320, 568], [480, 320], [667, 320], [844, 390], [1280, 800]]) {
+      await page.setViewportSize({width, height});
+      for (const link of await page.locator('nav a').all()) {
+        const target = await link.getAttribute('href');
+        await link.tap();
+        await page.waitForFunction(hash => {
+          const y = document.querySelector(hash).getBoundingClientRect().top;
+          return location.hash === hash && y >= document.querySelector('header').offsetHeight - 1
+            && y < innerHeight && document.querySelector('nav [aria-current]')?.hash === hash;
+        }, target);
+      }
+      await page.locator('footer .top-link').tap();
+      await page.locator('#play').tap();
+      assert.ok(await page.locator('dialog').evaluate(d => d.scrollHeight <= d.clientHeight + 1));
+      await page.locator('#game-action').tap();
+      await page.locator('.pause-game').tap();
+      assert.equal(await page.innerText('#game-status'), 'Game paused');
+      await page.locator('.close-game').tap();
+    }
+    assert.deepEqual(errors, []);
+    console.log('Passed link, PDF, gallery, layout, navigation and game checks.');
+  } finally {
+    await browser.close();
+  }
+}
+
+check().catch(error => { console.error(error); process.exitCode = 1; });

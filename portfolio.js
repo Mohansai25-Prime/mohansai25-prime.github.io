@@ -25,13 +25,19 @@ toggle.addEventListener('click', () => {
 syncTheme();
 toggle.hidden=false;
 
+const header = document.querySelector('.site-head');
 const navLinks = [...document.querySelectorAll('nav a')];
 const sections = navLinks.map(a=>document.querySelector(a.hash));
 let queued=false;
 function position() {
   const length = root.scrollHeight - innerHeight;
-  const current = scrollY>=length-2 ? sections.length-1 :
-    sections.findLastIndex(section=>section.getBoundingClientRect().top<=innerHeight*.32);
+  // A wrapped menu can be taller than the usual reading threshold in landscape.
+  const marker = Math.max(header.offsetHeight + 2, innerHeight * .32);
+  let current = -1;
+  sections.forEach((section,i)=>{
+    if (section.getBoundingClientRect().top <= marker) current = i;
+  });
+  if (scrollY >= length - 2) current = sections.length - 1;
   navLinks.forEach((link,i)=>{
     if(i===current) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
@@ -43,9 +49,16 @@ function schedule(){
   if(!queued){queued=true;requestAnimationFrame(position)}
 }
 addEventListener('scroll',schedule,{passive:true});
-addEventListener('resize',schedule);
-if('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
-schedule();
+function measureHeader() {
+  root.style.setProperty('--header-height', header.offsetHeight + 'px');
+  schedule();
+}
+addEventListener('resize',measureHeader);
+if ('ResizeObserver' in window) {
+  new ResizeObserver(measureHeader).observe(header);
+  new ResizeObserver(schedule).observe(document.body);
+}
+measureHeader();
 
 function entrance(node,delay=0) {
   if(reduced.matches || !node.animate) return;

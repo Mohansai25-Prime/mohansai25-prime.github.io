@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohan Sai Koppisetti — Software Developer</title>
-  <meta name="description" content="Explore Mohan Sai Koppisetti’s software projects, including a Spring Boot library system and a JavaScript storefront. Explore the demos, read how they work or play a pixel game.">
+  <meta name="description" content="Explore Mohan Sai Koppisetti’s Spring Boot library system and JavaScript storefront. Try both demos, browse the source code or play Pixel Hop.">
   <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://mohansai25-prime.github.io/">
   <meta property="og:title" content="Mohan Sai Koppisetti — Software Developer">
@@ -22,9 +22,9 @@
   <script>
     try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
-  <link rel="stylesheet" href="design.css?v=3">
-  <script defer src="portfolio.js?v=2"></script>
-  <script defer src="arcade.js"></script>
+  <link rel="stylesheet" href="design.css?v=4">
+  <script defer src="portfolio.js?v=3"></script>
+  <script defer src="arcade.js?v=2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -164,7 +164,7 @@
           <div class="project-info">
             <p class="role">Team lead · Feb – Dec 2025</p>
             <h3 id="shop-name">ShopWaves</h3>
-            <ul class="tech" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web Storage</li></ul>
+            <ul class="tech" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>IndexedDB</li></ul>
             <p>I led a four-person team developing a responsive sportswear store with a 12-product catalogue. I integrated the product pages with the cart and wrote the JavaScript that carries each selection through checkout. Shoppers can keep different sizes of the same shirt in their cart, adjust quantities and compare delivery costs before placing a simulated order.</p>
             <div class="project-links">
               <a class="button" href="https://mohansai25-prime.github.io/ShopWaves/" target="_blank" rel="noopener noreferrer" aria-label="Live demo of ShopWaves">Live demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -175,9 +175,9 @@
             <summary>How it works <svg aria-hidden="true"><use href="#plus"/></svg></summary>
             <div class="case">
               <h4>Product options and cart persistence</h4>
-              <p>For clothing with multiple options, I combined the product ID, size and style into a single cart key. Adding an identical selection increases its quantity, while a different size creates a separate line item. The cart stores these selections in the browser so shoppers can refresh the page or revisit the store without losing their choices.</p>
+              <p>For clothing with multiple options, I combined the product ID, size and style into a single cart key. Adding an identical selection increases its quantity, while a different size creates a separate line item. The cart reads and saves each change in one IndexedDB transaction so additions from different tabs stay in sync.</p>
               <h4>Pricing and checkout tests</h4>
-              <p>The cart retrieves prices from the catalogue and shares one calculation with checkout for the subtotal, tax and delivery fee. Automated browser tests cover all 12 products, quantity changes, item removal, both delivery options and the empty cart after checkout.</p>
+              <p>The cart retrieves prices from the catalogue and shares one calculation with checkout for the subtotal, tax and delivery fee. Browser tests cover all 12 products, quantity changes, both delivery options and simultaneous checkouts. If the basket changes in another tab, shoppers can review the new total before confirming.</p>
               <h4>Compare sizes and delivery options</h4>
               <p>Add the red T-shirt in two sizes, then refresh the cart. Change the quantity of one size and confirm that the other stays the same. At checkout, switch delivery options to see the total update. The demo simulates the order without collecting a payment.</p>
             </div>
@@ -257,7 +257,7 @@
         <p>I’m looking for an entry-level software developer role.</p>
       </div>
       <div class="email-actions">
-        <a href="mailto:ms.koppisetti250@gmail.com" class="text-link">ms.koppisetti250@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="mailto:ms.koppisetti250@gmail.com" class="text-link"><span>ms.koppisetti250<wbr>@gmail.com</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <button id="copy-email" class="copy-email" type="button" aria-label="Copy email address" title="Copy email address" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
         <span id="confirmation" role="status"></span>
       </div>
