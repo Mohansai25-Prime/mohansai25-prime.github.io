@@ -1,14 +1,14 @@
 # Mohan Sai Koppisetti · Software Developer
 
-I build full-stack web applications with Java, Spring Boot and React. My portfolio shows how I prevent two readers from borrowing the last copy of a book and keep a shopping cart in sync across tabs. The retro computer on the homepage also runs **Pixel Hop**, my JavaScript game.
+I build full-stack web applications with Java, Spring Boot and React. My portfolio shows how I prevent two readers from borrowing the last copy of a book and keep a shopping cart in sync across tabs. The retro computer on the homepage launches **Orbit Salvage**, a 2D game for Unity and the web.
 
 [![Visit my portfolio](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/visit-portfolio.svg)](https://mohansai25-prime.github.io/) [![Download Resume](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/download-resume.svg)](https://github.com/Mohansai25-Prime/mohansai25-prime.github.io/raw/refs/heads/main/Mohan-Sai-Koppisetti-Resume.pdf)
 
-[![Open the portfolio featuring Pixel Hop on a retro computer](preview.png)](https://mohansai25-prime.github.io/)
+[![Open the portfolio featuring Orbit Salvage on a retro computer](preview.png)](https://mohansai25-prime.github.io/)
 
 ## Featured projects
 
-Open **How it works** under either project in the [portfolio gallery](https://mohansai25-prime.github.io/#projects) for a technical walkthrough.
+Open **How it works** under each project in the [portfolio gallery](https://mohansai25-prime.github.io/#projects) for a technical walkthrough.
 
 ### Library Management System
 
@@ -26,13 +26,17 @@ In the **live demo**, add the red T-shirt in two sizes, refresh the cart and cha
 
 [![ShopWaves on GitHub](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/github.svg)](https://github.com/Mohansai25-Prime/ShopWaves) [![ShopWaves live demo](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/live-demo.svg)](https://mohansai25-prime.github.io/ShopWaves/)
 
-## Play Pixel Hop
+### Orbit Salvage
 
-Select the retro monitor on the homepage or **Play Pixel Hop** in [About](https://mohansai25-prime.github.io/#about). Choose **Start game** and help the fox clear the spikes. Each obstacle earns one point.
+Pilot a salvage tug through six sectors. Gravity bends the flight path and a magnetic tether lets you swing cargo around planets. The Unity project uses C# and the browser edition runs on Canvas 2D.
 
-- Tap the game screen or press `Space` or `↑` to jump.
-- Select **Pause** or **Resume**. Switching to another tab pauses the game automatically.
-- Press `Esc` or use the close button to exit.
+[![Orbit Salvage on GitHub](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/github.svg)](https://github.com/Mohansai25-Prime/OrbitSalvage) [![Play Orbit Salvage](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/live-demo.svg)](https://mohansai25-prime.github.io/OrbitSalvage/)
+
+Select the retro monitor on the homepage or **Play Orbit Salvage** in [About](https://mohansai25-prime.github.io/#about). The game opens in a dialog on larger desktop screens and on its own page on phones. The [project gallery](https://mohansai25-prime.github.io/#orbit-salvage) links directly to the standalone game.
+
+- Steer with WASD, the arrow keys or the mouse. Hold Shift to brake.
+- Press Space to connect to a nearby crate and again to release it. On a touchscreen, hold to steer and tap **Tether** or **Release**.
+- Guide every crate to the cyan docking ring. Press P to pause or R to retry.
 
 ## Run locally
 
@@ -49,9 +53,9 @@ Open `http://127.0.0.1:8000/` in your browser. No build step or package installa
 - [index.html](index.html) contains the screenshot galleries, project walkthroughs, experience and contact links.
 - [design.css](design.css) defines the responsive layout, light and dark themes, animations and reduced-motion styles.
 - [portfolio.js](portfolio.js) handles navigation, theme transitions, gallery controls and copying the email address.
-- [arcade.js](arcade.js) uses Canvas 2D for the monitor’s title screen and the game. The computer artwork comes from `studio.webp`.
+- [arcade.js](arcade.js) loads Orbit Salvage from GitHub Pages on demand and removes the game frame on close. The computer artwork comes from `studio.webp`.
 
-GitHub Pages serves the site from the root of `main`. The browser saves the theme and best score when local storage is available. The site hosts Manrope and Inter locally under the [SIL Open Font License](fonts.txt).
+The Pages workflow deploys the portfolio on pushes to `main`. The browser saves the theme and best score when local storage is available. The site hosts Manrope and Inter locally under the [SIL Open Font License](fonts.txt).
 
 ## Check the portfolio
 
@@ -63,6 +67,6 @@ npx playwright install chromium
 node portfolio-checks.cjs
 ```
 
-[The Playwright checks](portfolio-checks.cjs) exercise navigation, both galleries and the game controls. They compare the downloaded résumé with the PDF in this repository and check for horizontal scrolling at 15 screen widths and three text sizes.
+[The Playwright checks](portfolio-checks.cjs) exercise navigation, all three galleries and the game launcher. They compare the downloaded résumé with the PDF in this repository and check for horizontal scrolling at 15 screen widths and three text sizes.
 
 The tests compare external link addresses with their expected values. Open the links separately to check that the destination sites are online.

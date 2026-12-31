@@ -229,10 +229,8 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .studio{position:absolute;width:100%;height:100%;display:block;filter:drop-shadow(0 4px 3px #2d140919)}
 [data-theme=dark] .studio{filter:brightness(.91) saturate(.94)}
 .tube{position:absolute;top:31.601%;left:30.50%;width:31.0055%;height:24.465%;transform-origin:0 0;transform:skewY(10.583deg);border-radius:5.7% / 8.5%;overflow:hidden;background:#191d35;display:grid;place-items:center;container-type:inline-size}
-.tube span{font:700 2rem/1 monospace;color:#ffad5a}
 #play{transition:filter .28s,box-shadow .3s}
 #play:hover,#play:focus-visible{filter:brightness(1.16);box-shadow:0 0 12px #fc9552a3;outline-color:#ffad5a}
-canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 #play::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff10,transparent 47%),repeating-linear-gradient(transparent 0 2px,#02033020 2px 3px);pointer-events:none}
 .steam{position:absolute;top:39.9%;left:14.5%;width:6.6%;height:10.4%;stroke:var(--dot);stroke-width:3.5;opacity:.46;overflow:visible}
 .shine{position:absolute;inset:0;pointer-events:none}
@@ -301,21 +299,10 @@ details[open] summary svg{transform:rotate(45deg);color:var(--accent)}
 .game-open{min-height:44px;color:var(--accent);margin-top:23px;padding-block:7px;gap:10px}
 .game-open svg{width:23px;height:23px}
 #contact .text-link{font-weight:600}
-dialog{background:var(--paper);color:var(--ink);width:min(92%,610px);padding:26px;border:0;border-radius:22px;box-shadow:0 27px 90px #1611164d;overscroll-behavior:contain}
 body:has(dialog[open]){overflow:hidden}
 dialog::backdrop{background:#110f16a1;backdrop-filter:blur(6px)}
-.arcade-head,.arcade-controls{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.arcade-head h2{font-size:2.05rem}
 .close-game{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:100%;padding:9px}
 .close-game svg{transform:rotate(45deg)}
-#instructions{font-size:.93rem;margin:12px 0 17px}
-.arena{position:relative;background:#191d35;overflow:hidden;border-radius:14px;aspect-ratio:2}
-#game-action{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;touch-action:manipulation;color:white;font:700 1rem/1 Inter,sans-serif;background:#10132455}
-#game-action:focus-visible{outline:3px solid #fa893e;outline-offset:-4px;border-radius:14px}
-#game-action.playing{background:transparent}
-.arcade-controls{margin-top:16px;font-size:.91rem;font-weight:580}
-.pause-game{min-width:84px;min-height:44px;line-height:1.3;border:1px solid var(--line);border-radius:9px}
-.pause-game:disabled{opacity:.45;cursor:auto}
 @media(min-width:1051px) and (max-width:1199px){
   .intro{max-width:420px}
   .desk{width:108%;left:52%}
@@ -382,10 +369,6 @@ dialog::backdrop{background:#110f16a1;backdrop-filter:blur(6px)}
   .intro{max-width:380px}
   .art{margin-top:-5px;width:105%;overflow:clip}
   .section-heading h2{font-size:clamp(1.5rem,6.05vw,2rem)}
-  dialog{padding:16px}
-  .arcade-controls{font-size:.84rem}
-  .arcade-head h2{font-size:1.7rem}
-  #instructions{font-size:.87rem}
 }
 @media(max-width:380px){
   .primary{padding-inline:11px;gap:9px;font-size:.86rem}
@@ -471,26 +454,25 @@ dialog::backdrop{background:#110f16a1;backdrop-filter:blur(6px)}
 }
 @media(max-height:550px){
   .nav-inner{min-height:52px}
-  dialog{max-height:96vh;max-height:96dvh;padding:12px;border-radius:16px}
-  .arcade-head h2{font-size:1.4rem}
-  #instructions{font-size:.86rem;line-height:1.45;margin:6px 0}
-  .arcade-controls{margin-top:6px;gap:6px;font-size:.84rem}
 }
-@media(max-height:400px) and (max-width:479px){
-  dialog{padding:8px}
-  .arena{max-width:max(180px,calc(200dvh - 410px));margin-inline:auto}
+
+/* The title screen doubles as a real link even when JavaScript is unavailable. */
+#play img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:92% 50%;transition:transform .3s}
+#play span{position:absolute;z-index:1;left:6%;bottom:8%;padding:.24em .52em;background:#ffbf35;color:#131b2d;font:800 11cqw/1.12 Inter,sans-serif;border-radius:.35em;letter-spacing:.04em}
+#play:hover img,#play:focus-visible img{transform:scale(1.065)}
+.orbit{--panel:linear-gradient(125deg,#d1e3ff,#b5c3f0);--frame:#111935;margin-top:clamp(42px,5vw,72px)}
+.orbit .window{width:87%;top:6%}
+.orbit .slides{aspect-ratio:16/9}
+.orbit .gallery-foot{padding-top:6px}
+@media(min-width:851px){
+  .orbit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px;align-items:center;grid-template-rows:auto auto}
+  .orbit .project-info{padding:0;min-width:0}
+  .orbit details{grid-column:1/-1;align-self:start}
+  .orbit .case{max-width:85ch}
 }
-@media(max-height:550px) and (min-width:480px){
-  /* Leave the game and its controls visible together on a landscape phone. */
-  dialog[open]{
-    display:grid;align-items:center;gap:6px 18px;
-    width:min(96%,820px,calc(200vh - 10px));
-    width:min(96%,820px,calc(200dvh - 10px));
-    grid-template-columns:minmax(0,1fr) minmax(168px,30%);
-    grid-template-areas:"head head" "game instructions" "game controls";
-  }
-  .arcade-head{grid-area:head}
-  .arena{grid-area:game;width:100%}
-  #instructions{grid-area:instructions;align-self:end;margin:0}
-  .arcade-controls{grid-area:controls;align-self:start;flex-direction:column;align-items:stretch}
-}
+#arcade{padding:0 16px 16px;border:0;color:var(--ink);background:var(--paper);border-radius:18px;width:min(94vw,1230px,calc((92dvh - 94px) * 1.7778));max-height:96dvh;box-shadow:0 24px 85px #0812227a}
+.arcade-head{display:flex;align-items:center;gap:18px;padding:9px 0;flex-wrap:wrap}
+.arcade-head h2{margin-right:auto;font-size:1.35rem}
+.arcade-head .text-link{gap:.4em;font-size:.92rem}
+.arena{background:#02081a;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+.arena iframe{width:100%;height:100%;display:block;border:0}

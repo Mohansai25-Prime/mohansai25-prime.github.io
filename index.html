@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohan Sai Koppisetti — Software Developer</title>
-  <meta name="description" content="Explore Mohan Sai Koppisetti’s Spring Boot library system and JavaScript storefront. Try both demos, browse the source code or play Pixel Hop.">
+  <meta name="description" content="Explore Mohan Sai Koppisetti’s Spring Boot library system and JavaScript storefront. Try both demos, browse the source code or play Orbit Salvage.">
   <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://mohansai25-prime.github.io/">
   <meta property="og:title" content="Mohan Sai Koppisetti — Software Developer">
-  <meta property="og:description" content="Java, React and JavaScript projects with live demos and source code.">
+  <meta property="og:description" content="Explore a library system, a sportswear store and Orbit Salvage, a 2D gravity game for Unity and the web.">
   <meta property="og:url" content="https://mohansai25-prime.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://mohansai25-prime.github.io/preview.png?v=2">
+  <meta property="og:image" content="https://mohansai25-prime.github.io/preview.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,9 +22,9 @@
   <script>
     try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
-  <link rel="stylesheet" href="design.css?v=4">
+  <link rel="stylesheet" href="design.css?v=5">
   <script defer src="portfolio.js?v=3"></script>
-  <script defer src="arcade.js?v=2"></script>
+  <script defer src="arcade.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -88,8 +88,10 @@
           <svg class="steam" aria-hidden="true" viewBox="0 0 44 64">
             <path d="M11 60 C30 40 -5 39 16 17"/><path d="M29 54 C44 37 11 20 31 1"/>
           </svg>
-          <div class="tube" aria-hidden="true"><span>&lt;/&gt;</span></div>
-          <button type="button" class="tube" id="play" aria-label="Play Pixel Hop, a mini platform game" aria-haspopup="dialog" hidden><canvas width="240" height="160" id="display"></canvas></button>
+          <a id="play" class="tube" href="https://mohansai25-prime.github.io/OrbitSalvage/" aria-label="Play Orbit Salvage, a space towing game">
+            <img src="orbit-cover.webp" width="1672" height="940" alt="">
+            <span>▶ PLAY</span>
+          </a>
           <div class="shine" aria-hidden="true"><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg></div>
         </div>
       </div>
@@ -184,6 +186,45 @@
           </details>
         </article>
       </div>
+      <article class="project orbit" id="orbit-salvage" aria-labelledby="orbit-name" data-reveal>
+        <div class="preview" role="group" aria-label="Orbit Salvage screenshots">
+          <a class="gallery" href="https://mohansai25-prime.github.io/OrbitSalvage/" target="_blank" rel="noopener noreferrer" aria-label="Play Orbit Salvage in a new tab">
+            <div class="window">
+              <div class="window-bar"><i></i><i></i><i></i></div>
+              <div class="slides">
+                <img width="1280" height="720" src="orbit-menu.webp" data-title="Title screen" alt="Orbit Salvage title screen with a yellow tug above a planet">
+                <img width="1280" height="720" src="orbit-flight.webp" data-title="Last orbit" alt="Three cargo crates and moving mines in the final sector" hidden>
+              </div>
+            </div>
+          </a>
+          <div class="gallery-foot" hidden>
+            <span aria-live="polite">01 / 02 &nbsp; Title screen</span>
+            <div>
+              <button type="button" aria-label="Previous Orbit Salvage screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+              <button type="button" aria-label="Next Orbit Salvage screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="role">Game development · Personal project</p>
+          <h3 id="orbit-name">Orbit Salvage</h3>
+          <ul class="tech" aria-label="Technologies"><li>Unity</li><li>C#</li><li>JavaScript</li><li>Canvas 2D</li></ul>
+          <p>Pilot a salvage tug through six sectors, towing cargo past planets and moving mines. I built a magnetic tether that lets a crate swing behind the ship. Release it at the right moment and gravity can carry it the rest of the way to the dock.</p>
+          <div class="project-links">
+            <a class="button" href="https://mohansai25-prime.github.io/OrbitSalvage/" target="_blank" rel="noopener noreferrer" aria-label="Play Orbit Salvage in a new tab">Play game <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link" href="https://github.com/Mohansai25-Prime/OrbitSalvage" target="_blank" rel="noopener noreferrer" aria-label="Orbit Salvage on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+          </div>
+        </div>
+        <details>
+          <summary>How it works <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="case">
+            <h4>Building a slingshot</h4>
+            <p>The simulation updates 120 times per second. Each planet pulls on the tug and its cargo. A damped spring controls the length of the tether while leaving the crate free to swing sideways. If a planet crosses the line between the two, the cable snaps.</p>
+            <h4>Testing the flight path</h4>
+            <p>I separated the flight rules from Unity’s rendering code so I could test a route through every sector using steering inputs. A JavaScript adaptation runs the same rules in the browser and draws the game on a canvas.</p>
+          </div>
+        </details>
+      </article>
     </section>
     <section class="skills wrap" id="skills" aria-labelledby="skills-title">
       <div class="section-heading">
@@ -204,7 +245,7 @@
         </div>
         <div class="discipline" data-reveal>
           <svg aria-hidden="true"><use href="#pad"/></svg>
-          <div><h3>Game development</h3><p>I use physics, collision detection and animation states to control a 2D character.</p>
+          <div><h3>Game development</h3><p>I build 2D games with character animation, collision detection and custom gravity simulations.</p>
             <ul class="tech"><li>C#</li><li>Unity</li><li>Rigidbody2D</li></ul>
           </div>
         </div>
@@ -223,8 +264,8 @@
         <p>I’m a Java full-stack developer based in India. I studied Computer Science and Engineering at Parul University, where I specialized in Artificial Intelligence. My work spans React interfaces, Spring Boot APIs and relational databases.</p>
         <p>I’m particularly interested in what happens when several people work with the same data. During my internship at Alpha Innovation, I built a library system where a single approval updates the reader’s loan history and the number of copies everyone else can borrow.</p>
         <p>As the lead of a four-person team on ShopWaves, I coordinated work across the storefront, cart and checkout. I helped the team agree on how to identify each product and its options across pages, then tested the purchase flow on desktop and mobile.</p>
-        <p>I also develop 2D games in Unity with C#. My platformer gave me experience with character movement, animation and collision detection. I applied those concepts in Pixel Hop, a browser game built with JavaScript and the Canvas API.</p>
-        <button type="button" class="text-link game-open" hidden><svg aria-hidden="true"><use href="#pad"/></svg> Play Pixel Hop</button>
+        <p>My first Unity platformer taught me how collision detection and animation affect movement. For Orbit Salvage, I wanted players to feel the weight of what they tow. I used C# to model how a crate swings, pulls back on the ship and keeps its momentum after release.</p>
+        <a class="text-link game-open" href="https://mohansai25-prime.github.io/OrbitSalvage/"><svg aria-hidden="true"><use href="#pad"/></svg> Play Orbit Salvage</a>
       </div>
       <div class="background" data-reveal>
         <h3>Experience &amp; education</h3>
@@ -271,17 +312,13 @@
       <a class="text-link top-link" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
-  <dialog id="arcade" aria-labelledby="arcade-title" aria-describedby="instructions">
+  <dialog id="arcade" aria-labelledby="arcade-title">
     <div class="arcade-head">
-      <h2 id="arcade-title">Pixel Hop<span>.</span></h2>
+      <h2 id="arcade-title">Orbit Salvage<span>.</span></h2>
+      <a href="https://mohansai25-prime.github.io/OrbitSalvage/" class="text-link" target="_blank" rel="noopener noreferrer">Open game <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <button class="close-game" type="button" aria-label="Close game"><svg aria-hidden="true"><use href="#plus"/></svg></button>
     </div>
-    <p id="instructions">Jump over the spikes. Tap the game or press Space or ↑ to jump. Each cleared obstacle earns a point.</p>
-    <div class="arena">
-      <canvas id="track" width="320" height="160" aria-label="Pixel Hop obstacle course"></canvas>
-      <button type="button" id="game-action" autofocus>Start game</button>
-    </div>
-    <div class="arcade-controls"><span id="game-status" role="status">Ready to play</span><button type="button" class="pause-game" disabled>Pause</button></div>
+    <div class="arena"></div>
   </dialog>
 </body>
 </html>

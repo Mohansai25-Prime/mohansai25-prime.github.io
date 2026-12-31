@@ -45,7 +45,7 @@ async function check() {
     assert.equal(download.suggestedFilename(), resume);
     assert.deepEqual(fs.readFileSync(await download.path()), fs.readFileSync(path.join(__dirname, resume)));
 
-    for (const [selector, repo] of [['.library', 'library-management-system'], ['.shop', 'ShopWaves']]) {
+    for (const [selector, repo] of [['.library', 'library-management-system'], ['.shop', 'ShopWaves'], ['.orbit', 'OrbitSalvage']]) {
       const demo = 'https://mohansai25-prime.github.io/' + repo + '/';
       assert.equal(await href(selector + ' .gallery'), demo);
       assert.equal(await href(selector + ' .project-links .button'), demo);
@@ -82,13 +82,22 @@ async function check() {
         }, target);
       }
       await page.locator('footer .top-link').tap();
-      await page.locator('#play').tap();
-      assert.ok(await page.locator('dialog').evaluate(d => d.scrollHeight <= d.clientHeight + 1));
-      await page.locator('#game-action').tap();
-      await page.locator('.pause-game').tap();
-      assert.equal(await page.innerText('#game-status'), 'Game paused');
-      await page.locator('.close-game').tap();
+      for (const trigger of ['#play', '.game-open', '#arcade a']) {
+        assert.equal(await href(trigger), 'https://mohansai25-prime.github.io/OrbitSalvage/');
+      }
     }
+    const desktop = await browser.newPage({ viewport: {width: 1280, height: 800} });
+    await desktop.route('https://mohansai25-prime.github.io/OrbitSalvage/', r => r.fulfill({body:'Game',contentType:'text/html'}));
+    await desktop.goto(url);
+    for (const trigger of ['#play','.game-open']) {
+      await desktop.locator(trigger).click();
+      const frame = desktop.locator('#arcade iframe');
+      await frame.waitFor({state:'visible',timeout:6000});
+      assert.equal(await frame.getAttribute('src'), 'https://mohansai25-prime.github.io/OrbitSalvage/');
+      await desktop.locator('.close-game').click();
+      await frame.waitFor({state:'detached'});
+    }
+    await desktop.close();
     assert.deepEqual(errors, []);
     console.log('Passed link, PDF, gallery, layout, navigation and game checks.');
   } finally {
