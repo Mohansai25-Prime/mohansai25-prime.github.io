@@ -28,7 +28,7 @@ In the **live demo**, add the red T-shirt in two sizes, refresh the cart and cha
 
 ### Orbit Salvage
 
-Pilot a salvage tug through twelve sectors, from a first pickup to a four-crate run with a moving dock. Gravity bends the flight path and a magnetic tether lets you swing cargo around planets. The Unity project uses C# and the browser edition runs on Canvas 2D.
+Pilot a salvage tug through 18 sectors, from your first pickup to a three-phase boss fight. Swing cargo around planets, dodge orbiting debris and use ship upgrades to cross laser walls. The Unity project uses C# and the browser edition runs on Canvas 2D.
 
 [![Orbit Salvage on GitHub](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/github.svg)](https://github.com/Mohansai25-Prime/OrbitSalvage) [![Play Orbit Salvage](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/live-demo.svg)](https://mohansai25-prime.github.io/OrbitSalvage/)
 
