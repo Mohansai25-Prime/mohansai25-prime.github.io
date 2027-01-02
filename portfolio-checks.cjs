@@ -52,10 +52,36 @@ async function check() {
       assert.equal(await href(selector + ' .project-links .text-link'), profile + '/' + repo);
       const card = page.locator(selector);
       const frames = card.locator('.slides img');
-      await card.locator('.gallery-foot button').last().tap();
-      assert.ok(await frames.nth(1).isVisible());
-      await card.locator('.gallery-foot button').first().tap();
+      const count = await frames.count();
+      assert.equal(count, selector === '.orbit' ? 6 : 2);
+      const next = card.getByRole('button', {name:/^Next /});
+      const previous = card.getByRole('button', {name:/^Previous /});
+      for (let index=0; index<count; index++) {
+        const slide = frames.nth(index);
+        assert.ok(await slide.isVisible());
+        assert.equal(await card.locator('.slides img:visible').count(), 1);
+        assert.ok(await slide.getAttribute('alt'));
+        const caption = (await card.locator('.gallery-foot span').innerText()).replace(/\s+/g,' ');
+        assert.equal(caption, '0'+(index+1)+' / 0'+count+' '+await slide.getAttribute('data-title'));
+        await next.tap();
+      }
       assert.ok(await frames.first().isVisible());
+      await previous.tap();
+      assert.ok(await frames.last().isVisible());
+      if (selector === '.orbit') {
+        const viewer=page.locator('#orbit-viewer');
+        await card.locator('.enlarge').tap();
+        assert.ok(await viewer.isVisible());
+        for (const [key, index] of [['ArrowRight',0],['ArrowLeft',5]]) {
+          await page.keyboard.press(key);
+          assert.equal(await viewer.locator('img').getAttribute('src'),await frames.nth(index).getAttribute('src'));
+          assert.equal(await viewer.locator('p').innerText(),await frames.nth(index).getAttribute('data-note'));
+        }
+        await viewer.getByRole('button',{name:'Next screenshot'}).tap();
+        await page.keyboard.press('Escape');
+        assert.ok(await viewer.isHidden());
+        assert.ok(await frames.first().isVisible());
+      }
       await card.locator('summary').tap();
       assert.ok(await card.locator('.case').isVisible());
     }
@@ -64,6 +90,9 @@ async function check() {
       await page.evaluate(n => { document.documentElement.style.fontSize = n + 'px'; }, size);
       for (const width of [320, 360, 390, 420, 555, 700, 701, 768, 820, 1024, 1050, 1051, 1341, 1440, 1920]) {
         await page.setViewportSize({width, height: 820});
+        const visiblePreview = await page.locator('.orbit .preview').evaluate(panel =>
+          panel.clientHeight >= panel.querySelector('.gallery').clientHeight && panel.clientHeight > 0);
+        assert.ok(visiblePreview, 'Orbit gallery collapsed at ' + width + 'px');
         const excess = await page.evaluate(() =>
           document.documentElement.scrollWidth - document.documentElement.clientWidth);
         assert.ok(excess <= 1, 'Horizontal overflow at ' + width + 'px with ' + size + 'px text');

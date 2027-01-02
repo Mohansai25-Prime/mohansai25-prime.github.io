@@ -86,22 +86,61 @@ document.querySelectorAll('details').forEach(details=>details.addEventListener('
 document.querySelectorAll('.preview').forEach(gallery=>{
   const frames=[...gallery.querySelectorAll('.slides img')];
   const bar=gallery.querySelector('.gallery-foot');
+  const expand=bar.querySelector('.enlarge');
+  const viewer=expand && document.getElementById(expand.getAttribute('aria-controls'));
+  const number=value=>String(value).padStart(2,'0');
   let current=0;
-  bar.hidden=false;
-  bar.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>{
-    const direction=i===0?-1:1;
+
+  function caption() {
+    return number(current+1)+' / '+number(frames.length)+'   '+frames[current].dataset.title;
+  }
+  function updateViewer() {
+    const picture=frames[current];
+    const image=viewer.querySelector('img');
+    image.alt=picture.alt;
+    image.src=picture.getAttribute('src');
+    viewer.querySelector('.viewer-foot strong').textContent=caption();
+    viewer.querySelector('.viewer-foot p').textContent=picture.dataset.note;
+  }
+  function step(direction) {
     const next=(current+direction+frames.length)%frames.length;
     const picture=frames[next];
     frames.forEach(f=>f.getAnimations?.().forEach(animation=>animation.cancel()));
     frames[current].hidden=true;
     picture.hidden=false;
-    bar.querySelector('span').textContent='0'+(next+1)+' / 02   '+picture.dataset.title;
-    if(!reduced.matches && picture.animate) {
+    current=next;
+    bar.querySelector('span').textContent=caption();
+    if(viewer?.open) updateViewer();
+    else if(!reduced.matches && picture.animate) {
       picture.animate([{clipPath:direction<0?'inset(0 100% 0 0)':'inset(0 0 0 100%)', transform:'scale(1.08)'},
         {clipPath:'inset(0)',transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
     }
-    current=next;
-  }));
+  }
+  function arrows(event) {
+    if(event.altKey || event.metaKey || event.ctrlKey) return;
+    if(event.key==='ArrowLeft' || event.key==='ArrowRight') {
+      event.preventDefault();
+      step(event.key==='ArrowLeft'?-1:1);
+    }
+  }
+  bar.querySelector('span').textContent=caption();
+  bar.hidden=false;
+  bar.querySelectorAll(':scope > div > button').forEach((button,i)=>{
+    button.addEventListener('click',()=>step(i===0?-1:1));
+  });
+  gallery.addEventListener('keydown',arrows);
+  if(viewer?.showModal) {
+    expand.hidden=false;
+    expand.addEventListener('click',()=>{
+      updateViewer();
+      viewer.showModal();
+    });
+    viewer.querySelector('.viewer-close').addEventListener('click',()=>viewer.close());
+    viewer.querySelectorAll('[data-step]').forEach(button=>{
+      button.addEventListener('click',()=>step(Number(button.dataset.step)));
+    });
+    viewer.addEventListener('keydown',arrows);
+  }
 });
 
 const copy = document.getElementById('copy-email');

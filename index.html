@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#faf8f3">
   <link rel="canonical" href="https://mohansai25-prime.github.io/">
   <meta property="og:title" content="Mohan Sai Koppisetti — Software Developer">
-  <meta property="og:description" content="Explore a library system, a sportswear store and Orbit Salvage, a 2D gravity game for Unity and the web.">
+  <meta property="og:description" content="Explore a library system, a sportswear store and Orbit Salvage, an 18-sector gravity game for Unity and the web.">
   <meta property="og:url" content="https://mohansai25-prime.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://mohansai25-prime.github.io/preview.png?v=3">
@@ -22,8 +22,8 @@
   <script>
     try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
-  <link rel="stylesheet" href="design.css?v=5">
-  <script defer src="portfolio.js?v=3"></script>
+  <link rel="stylesheet" href="design.css?v=6">
+  <script defer src="portfolio.js?v=4"></script>
   <script defer src="arcade.js?v=3"></script>
 </head>
 <body id="top">
@@ -45,6 +45,7 @@
     <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 7.5v9m12-8c0 8-12 2-12 8"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
     <symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0C23 15 25 17 40 20 25 23 23 25 20 40 17 25 15 23 0 20 15 17 17 15 20 0Z"/></symbol>
   </svg>
   <header class="site-head">
@@ -89,7 +90,7 @@
             <path d="M11 60 C30 40 -5 39 16 17"/><path d="M29 54 C44 37 11 20 31 1"/>
           </svg>
           <a id="play" class="tube" href="https://mohansai25-prime.github.io/OrbitSalvage/" aria-label="Play Orbit Salvage, a space towing game">
-            <img src="orbit-cover.webp" width="1672" height="940" alt="">
+            <img src="orbit-cover.webp" width="1672" height="941" alt="">
             <span>▶ PLAY</span>
           </a>
           <div class="shine" aria-hidden="true"><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg></div>
@@ -192,13 +193,24 @@
             <div class="window">
               <div class="window-bar"><i></i><i></i><i></i></div>
               <div class="slides">
-                <img width="1280" height="720" src="orbit-menu.webp" data-title="Title screen" alt="Orbit Salvage title screen with a yellow tug above a planet">
-                <img width="1280" height="720" src="orbit-flight.webp" data-title="The Warden" alt="The Warden aims a laser at a tug towing a gold core in the final sector" hidden>
+                <img width="1280" height="720" src="orbit-tether.webp" decoding="async" fetchpriority="low" data-title="Magnetic tether"
+                     alt="The tug pulls a gold crate past a blue planet in Last orbit." data-note="Release the tether mid-swing and the crate keeps its momentum. A well-timed throw can reach the dock on its own.">
+                <img width="1280" height="720" src="orbit-surge.webp" decoding="async" fetchpriority="low" data-title="Solar surge"
+                     alt="A green solar current flares above the approaching tug in Twin wells." data-note="A surge gathers beside the approaching ship or crate. Turn inward before the gold ring fills to avoid the push." hidden>
+                <img width="1280" height="720" src="orbit-scanner.webp" decoding="async" fetchpriority="low" data-title="Timed delivery"
+                     alt="A crate trails the tug through a blue downdraft toward the violet scanner in Event horizon." data-note="In sector 12, each crate must pass through the scanner before you can deliver it to a moving dock that stays open for 2.5 seconds." hidden>
+                <img width="1280" height="720" src="orbit-hangar.webp" decoding="async" fetchpriority="low" data-title="Hangar upgrades"
+                     alt="The Hangar shows 54 stars and all four ships and four powers unlocked, with Kestrel and Null Field equipped." data-note="Stars unlock equipment permanently. Pair the fast Kestrel with Null Field to cut across gravity wells and wind lanes." hidden>
+                <img width="1280" height="720" src="orbit-eclipse.webp" decoding="async" fetchpriority="low" data-title="Laser wall"
+                     alt="The shielded Kestrel tows a crate through a laser wall in Eclipse." data-note="In sector 17, Shield gives the Kestrel three seconds to cross the laser wall. A successful delivery recharges it." hidden>
+                <img width="1280" height="720" src="orbit-flight.webp?v=2" decoding="async" fetchpriority="low" data-title="The Warden"
+                     alt="The Warden fires three beams at the shielded Titan as it tows a gold core." data-note="The Warden adds another beam after each hit. Time your shield and swing the last core through its defenses." hidden>
               </div>
             </div>
           </a>
           <div class="gallery-foot" hidden>
-            <span aria-live="polite">01 / 02 &nbsp; Title screen</span>
+            <span aria-live="polite">01 / 06 &nbsp; Magnetic tether</span>
+            <button class="enlarge" type="button" aria-label="Enlarge Orbit Salvage screenshots" title="Enlarge screenshots" aria-haspopup="dialog" aria-controls="orbit-viewer" hidden><svg aria-hidden="true"><use href="#expand"/></svg></button>
             <div>
               <button type="button" aria-label="Previous Orbit Salvage screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
               <button type="button" aria-label="Next Orbit Salvage screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
@@ -209,7 +221,7 @@
           <p class="role">Game development · Personal project</p>
           <h3 id="orbit-name">Orbit Salvage</h3>
           <ul class="tech" aria-label="Technologies"><li>Unity</li><li>C#</li><li>JavaScript</li><li>Canvas 2D</li></ul>
-          <p>I built a magnetic tether that lets you swing cargo around planets and release it mid-flight. Across 18 sectors, you unlock ships and powers, dodge orbiting debris and time deliveries at moving docks. In the final fight, you use that same tether to fire salvaged cores at the Warden.</p>
+          <p>I built a 2D game where you swing cargo around planets, dodge solar surges and release the tether to hit a moving dock. Across 18 sectors, you can earn 54 stars and choose from four ships and four powers. In the three-phase finale, the same swing launches a core at the Warden.</p>
           <div class="project-links">
             <a class="button" href="https://mohansai25-prime.github.io/OrbitSalvage/" target="_blank" rel="noopener noreferrer" aria-label="Play Orbit Salvage in a new tab">Play game <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="text-link" href="https://github.com/Mohansai25-Prime/OrbitSalvage" target="_blank" rel="noopener noreferrer" aria-label="Orbit Salvage on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
@@ -218,10 +230,14 @@
         <details>
           <summary>How it works <svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="case">
-            <h4>Building a slingshot</h4>
-            <p>The simulation updates 120 times per second. Each planet pulls on the tug and its cargo. A damped spring controls the length of the tether while leaving the crate free to swing sideways. If a planet crosses the line between the two, the cable snaps.</p>
-            <h4>Testing the flight path</h4>
-            <p>I separated the flight rules from Unity’s rendering code so I could test a route through every sector using steering inputs. A JavaScript adaptation runs the same rules in the browser and draws the game on a canvas.</p>
+            <h4>How the tether works</h4>
+            <p>I modeled the tether as a damped spring. The simulation updates 120 times per second, applying gravity to the ship and cargo separately. The crate pulls back on the ship as it swings. If a planet comes between them, the cable snaps.</p>
+            <h4>A warning before the current hits</h4>
+            <p>From sector 3, solar currents flare near the ship or a drifting crate before pushing it inward. Each object has its own timer. The warning changes from an aurora to solar loops and then to branching arcs. All three appear in the final fight.</p>
+            <h4>Choosing the right equipment</h4>
+            <p>Animated tutorials introduce each mechanic before launch. In sector 16, Stasis slows debris and opens the dock for four seconds. In sector 17, Shield lets the Kestrel cross a laser wall. Players can steer and use the tether with separate fingers, and adjust the music and sound effects independently.</p>
+            <h4>Testing all 18 sectors</h4>
+            <p>I kept the flight rules separate from Unity’s rendering code and adapted them for the browser with JavaScript and Canvas 2D. Automated routes earned all 54 stars in both versions by delivering every crate or core, meeting the target time and keeping the hull intact.</p>
           </div>
         </details>
       </article>
@@ -264,7 +280,7 @@
         <p>I’m a Java full-stack developer based in India. I studied Computer Science and Engineering at Parul University, where I specialized in Artificial Intelligence. My work spans React interfaces, Spring Boot APIs and relational databases.</p>
         <p>I’m particularly interested in what happens when several people work with the same data. During my internship at Alpha Innovation, I built a library system where a single approval updates the reader’s loan history and the number of copies everyone else can borrow.</p>
         <p>As the lead of a four-person team on ShopWaves, I coordinated work across the storefront, cart and checkout. I helped the team agree on how to identify each product and its options across pages, then tested the purchase flow on desktop and mobile.</p>
-        <p>My first Unity platformer taught me how collision detection and animation affect movement. For Orbit Salvage, I wanted players to feel the weight of what they tow. I used C# to model how a crate swings, pulls back on the ship and keeps its momentum after release.</p>
+        <p>My first Unity platformer taught me about collision detection and animation. In Orbit Salvage, I used C# to give cargo a sense of weight. I also designed a visual warning for solar currents so players can anticipate a push by watching the space around their ship.</p>
         <a class="text-link game-open" href="https://mohansai25-prime.github.io/OrbitSalvage/"><svg aria-hidden="true"><use href="#pad"/></svg> Play Orbit Salvage</a>
       </div>
       <div class="background" data-reveal>
@@ -312,6 +328,18 @@
       <a class="text-link top-link" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
+  <dialog id="orbit-viewer" aria-label="Orbit Salvage screenshot gallery">
+    <div class="viewer-head">
+      <strong>Orbit Salvage</strong>
+      <button type="button" class="viewer-close" aria-label="Close screenshots" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+    <img width="1280" height="720" src="orbit-tether.webp" alt="">
+    <div class="viewer-foot">
+      <button type="button" data-step="-1" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      <div aria-live="polite" aria-atomic="true"><strong></strong><p></p></div>
+      <button type="button" data-step="1" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#right"/></svg></button>
+    </div>
+  </dialog>
   <dialog id="arcade" aria-labelledby="arcade-title">
     <div class="arcade-head">
       <h2 id="arcade-title">Orbit Salvage<span>.</span></h2>

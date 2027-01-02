@@ -28,7 +28,14 @@ In the **live demo**, add the red T-shirt in two sizes, refresh the cart and cha
 
 ### Orbit Salvage
 
-Pilot a salvage tug through 18 sectors, from your first pickup to a three-phase boss fight. Swing cargo around planets, dodge orbiting debris and use ship upgrades to cross laser walls. The Unity project uses C# and the browser edition runs on Canvas 2D.
+I built a magnetic tether in Unity and C# and adapted the flight simulation for JavaScript and Canvas 2D. The 18 sectors span three chapters. Players earn up to 54 stars, choose from four ships and four powers, and learn to use a cargo swing to defeat the Warden in three phases.
+
+<p>
+  <a href="orbit-surge.webp"><img src="orbit-surge.webp" width="49%" alt="A solar current flaring beside the tug in Twin wells"></a>
+  <a href="orbit-flight.webp"><img src="orbit-flight.webp" width="49%" alt="Titan using Shield against the Warden’s three lasers"></a>
+</p>
+
+The [six-image gallery](https://mohansai25-prime.github.io/#orbit-salvage) shows tether physics, reactive solar currents, a timed delivery, Hangar upgrades, a laser wall and the final battle. Use the expand button for captions and a larger view. The left and right arrow keys move between screenshots.
 
 [![Orbit Salvage on GitHub](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/github.svg)](https://github.com/Mohansai25-Prime/OrbitSalvage) [![Play Orbit Salvage](https://github.com/Mohansai25-Prime/Mohansai25-Prime/raw/main/live-demo.svg)](https://mohansai25-prime.github.io/OrbitSalvage/)
 
@@ -36,7 +43,8 @@ Select the retro monitor on the homepage or **Play Orbit Salvage** in [About](ht
 
 - Steer with WASD, the arrow keys or the mouse. Hold Shift to brake.
 - Press Space to connect to a nearby crate and again to release it. On a touchscreen, hold to steer and tap **Tether** or **Release**.
-- Guide every crate to the cyan docking ring. Press P to pause or R to retry.
+- Watch for a local flare before solar currents push the ship or cargo inward. Use **E** for an equipped power, **P** to pause and **R** to retry.
+- New mechanics have animated tips before launch. Press **T** while paused to review the current tip or **V** to adjust music and effects.
 
 ## Run locally
 
