@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="42" viewBox="0 0 151 42" role="img" aria-label="Source ZIP">
+  <rect x=".5" y=".5" width="150" height="41" rx="9" fill="#23201e" stroke="#605550"/>
+  <g transform="translate(20 10) scale(.91)" stroke="#ff9668" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v4Zm1 0v12h14V8m-9 4h4"/></g>
+  <text x="49" y="26.2" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="14.5" fill="#ffffff">Source ZIP</text>
+</svg>

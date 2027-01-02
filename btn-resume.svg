@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="183" height="42" viewBox="0 0 183 42" role="img" aria-label="Download Resume">
+  <rect x=".5" y=".5" width="182" height="41" rx="9" fill="#23201e" stroke="#605550"/>
+  <g transform="translate(12 10) scale(.91)" stroke="#ff9668" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v12m-5-5 5 5 5-5M3.5 15v4A1.7 1.7 0 0 0 5.2 20.7h13.6a1.7 1.7 0 0 0 1.7-1.7v-4"/></g>
+  <text x="41" y="26.2" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="14.5" fill="#ffffff">Download Resume</text>
+</svg>
